@@ -2,7 +2,6 @@
 
 import React from "react";
 import CustomCursor from "../components/CustomCursor";
-import Info from "./info";
 import About from "./About";
 import Projects from "@/Projects";
 
@@ -28,9 +27,6 @@ const HomePage: React.FC = () => {
       >
         <div style={{ flex: 1, minWidth: 0 }} className="about-column">
           <About />
-        </div>
-        <div style={{ flex: 1, minWidth: 0 }} className="info-column intro-fade">
-          <Info />
         </div>
       </div>
 

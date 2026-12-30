@@ -1,12 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { GRAIN, IBM_TINT } from "@/components/coverEffects";
 
 export default function Projects() {
-  const [hoveredProject, setHoveredProject] = useState<number | null>(null);
-
   const projects = [
     {
       id: 7,
@@ -44,6 +41,8 @@ export default function Projects() {
       year: "2025",
       description: "Open-source notation coding agent and interface",
       image: "/VibeCompose.jpg", // Using available images
+      // Dark cover: lift it more under the hover veil
+      darkCover: true,
       link: "/vibecompose",
     },
     {
@@ -63,6 +62,9 @@ export default function Projects() {
       year: "2025",
       description: "Building CIBC's mobile banking app with 9M+ users",
       image: "/CIBC3.jpg",
+      // Wide 3:2 shot; keep its own shape so the sides aren't cropped
+      aspect: "3 / 2",
+      darkCover: true,
       link: "https://apps.apple.com/ca/app/cibc-mobile-banking/id351448953",
     },
     {
@@ -71,190 +73,113 @@ export default function Projects() {
       year: "2024",
       description: "Fullstack product engineering for 600k VC-backed startup",
       image: "/autumnimage.jpg",
+      darkCover: true,
       link: "https://www.autumn.co/",
     },
   ];
 
-  return (
-    <div
-      style={{
-        padding: "0px 0px",
-        maxWidth: "1400px",
-        margin: "0 auto",
-        fontFamily: "var(--font-body)",
-      }}
-    >
-      {/* Projects Grid */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(2, 1fr)",
-          columnGap: "30px",
-          rowGap: "30px",
-          padding: "0px 40px",
-        }}
-        className="projects-grid"
-      >
-        {projects.map((project, index) => (
-          <div
-            key={project.id}
-            onMouseEnter={() => {
-              setHoveredProject(index);
-              document.dispatchEvent(
-                new CustomEvent("projectHover", {
-                  detail: { isHovering: true },
-                })
-              );
-            }}
-            onMouseLeave={() => {
-              setHoveredProject(null);
-              document.dispatchEvent(
-                new CustomEvent("projectHover", {
-                  detail: { isHovering: false },
-                })
-              );
-            }}
-            onClick={() => {
-              if (project.link.startsWith("http")) {
-                // External link - open in new tab
-                window.open(project.link, "_blank");
-              } else {
-                // Internal link - navigate normally
-                window.location.href = project.link;
-              }
-            }}
-            style={{
-              backgroundColor: "transparent",
-              borderRadius: "0px",
-              overflow: "hidden",
-              cursor: "pointer",
-              transition: "all 0.3s ease",
-              border: "0px solid rgba(0, 0, 0, 0.05)",
-              opacity: hoveredProject === index ? 0.7 : 1,
-            }}
-          >
-            {/* Project Image - Full card */}
-            <div
-              style={{
-                width: "100%",
-                height: "100%",
-                backgroundColor: "transparent",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                position: "relative",
-                overflow: "hidden",
-                minHeight: "480px",
-              }}
-            >
-              <div
-                style={{
-                  position: "relative",
-                  width: "100%",
-                  flex: 1,
-                  background: "tint" in project ? project.tint : undefined,
-                }}
-              >
-                {"video" in project && project.video ? (
-                  <video
-                    src={project.video}
-                    poster={project.image || undefined}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    aria-label={project.title}
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      mixBlendMode: "tint" in project ? "screen" : undefined,
-                    }}
-                  />
-                ) : (
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    style={{
-                      objectFit: "cover",
-                      transition: "opacity 0.3s ease",
-                    }}
-                  />
-                )}
-                {/* Film grain over the cover */}
-                {"grain" in project && project.grain && (
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      backgroundImage: GRAIN,
-                      backgroundSize: "180px 180px",
-                      mixBlendMode: "overlay",
-                      opacity: 0.45,
-                      pointerEvents: "none",
-                      zIndex: 1,
-                    }}
-                  />
-                )}
-                {/* Vignette overlay - covering all edges */}
-                <div
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    boxShadow: "inset 0 0 100px 40px rgba(0, 0, 0, 0.2)",
-                    pointerEvents: "none",
-                    zIndex: 1,
-                  }}
-                />
-              </div>
+  type Project = (typeof projects)[number];
 
-              {/* Project Info */}
-              <div
-                style={{
-                  padding: "10px 20px 40px 20px",
-                  width: "100%",
-                  textAlign: "left",
-                }}
-                className="project-info"
-              >
-                <p
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "1.15rem",
-                    color: "rgba(20, 20, 20, 0.9)",
-                    lineHeight: "1.4",
-                    margin: "0 0 6px 0",
-                    fontWeight: "500",
-                    textAlign: "left",
-                  }}
-                >
-                  {project.description}
-                </p>
-                <h3
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.9rem",
-                    fontWeight: "400",
-                    color: "rgba(20, 20, 20, 0.58)",
-                    margin: "0",
-                    textAlign: "left",
-                  }}
-                >
-                  {project.title || "Project"} • {project.year}
-                </h3>
-              </div>
-            </div>
+  const setCursorHover = (isHovering: boolean) =>
+    document.dispatchEvent(
+      new CustomEvent("projectHover", { detail: { isHovering } })
+    );
+
+  // Track the cursor inside a cover so the colour reveal opens from it
+  const trackCursor = (e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+
+  // Two staggered columns: even projects on the left, odd on the right.
+  // Cover heights alternate so the columns never line up row by row.
+  const columns = [
+    projects.filter((_, i) => i % 2 === 0),
+    projects.filter((_, i) => i % 2 === 1),
+  ];
+  const aspect = (col: number, row: number) =>
+    (row + col) % 2 === 0 ? "16 / 10" : "4 / 3.4";
+
+  const renderCard = (project: Project, col: number, row: number) => {
+    const external = project.link.startsWith("http");
+    return (
+      <a
+        key={project.id}
+        href={project.link}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        className="work-card"
+        // Mobile: one column back in the original order
+        style={{ order: projects.indexOf(project) }}
+        onMouseEnter={() => setCursorHover(true)}
+        onMouseLeave={() => setCursorHover(false)}
+      >
+        <div
+          className="work-cover"
+          style={{
+            aspectRatio:
+              "aspect" in project ? project.aspect : aspect(col, row),
+            background: "tint" in project ? project.tint : undefined,
+          }}
+          onMouseEnter={trackCursor}
+          onMouseMove={trackCursor}
+        >
+          {"video" in project && project.video ? (
+            <video
+              src={project.video}
+              poster={project.image || undefined}
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-label={project.title}
+              className="work-media"
+              style={{
+                mixBlendMode: "tint" in project ? "screen" : undefined,
+              }}
+            />
+          ) : (
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="work-media"
+            />
+          )}
+          {"grain" in project && project.grain && (
+            <div
+              aria-hidden="true"
+              className="work-grain"
+              style={{ backgroundImage: GRAIN }}
+            />
+          )}
+          {/* Dark dot-screen veil; a circle of colour opens from the cursor on hover */}
+          <div
+            aria-hidden="true"
+            className="work-veil"
+            data-dark-cover={"darkCover" in project || undefined}
+          />
+        </div>
+        <div className="work-caption">
+          <div className="work-caption-row">
+            <span className="work-title">{project.title}</span>
+            <span className="work-year">{project.year}</span>
           </div>
-        ))}
-      </div>
+          <p className="work-desc">{project.description}</p>
+        </div>
+      </a>
+    );
+  };
+
+  return (
+    <div className="projects-grid">
+      {columns.map((list, col) => (
+        <div key={col} className="work-column">
+          {list.map((project, row) => renderCard(project, col, row))}
+        </div>
+      ))}
     </div>
   );
 }

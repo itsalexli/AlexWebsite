@@ -100,6 +100,11 @@ function useHoverCard<T extends HTMLElement>(preview: Preview) {
   const [pos, setPos] = useState({ x: 0, y: 0, below: false });
   const [lean, setLean] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  // True a frame after opening: only then does the card glide sideways to
+  // follow the mouse, so it always appears at the text instead of sliding
+  // over from wherever it was last
+  const [following, setFollowing] = useState(false);
+  const followFrame = useRef<number | null>(null);
   const lastX = useRef<number | null>(null);
   const isPhoto = preview.kind === "photos";
   const leanTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -108,6 +113,7 @@ function useHoverCard<T extends HTMLElement>(preview: Preview) {
     setMounted(true);
     return () => {
       if (leanTimer.current) clearTimeout(leanTimer.current);
+      if (followFrame.current) cancelAnimationFrame(followFrame.current);
     };
   }, []);
 
@@ -126,6 +132,10 @@ function useHoverCard<T extends HTMLElement>(preview: Preview) {
       lastX.current = e.clientX;
       place(e.clientX);
       setOpen(true);
+      if (followFrame.current) cancelAnimationFrame(followFrame.current);
+      followFrame.current = requestAnimationFrame(() =>
+        requestAnimationFrame(() => setFollowing(true))
+      );
     },
     onMouseMove: (e: React.MouseEvent) => {
       place(e.clientX);
@@ -138,6 +148,8 @@ function useHoverCard<T extends HTMLElement>(preview: Preview) {
       lastX.current = e.clientX;
     },
     onMouseLeave: () => {
+      if (followFrame.current) cancelAnimationFrame(followFrame.current);
+      setFollowing(false);
       setOpen(false);
       setLean(0);
       lastX.current = null;
@@ -164,6 +176,7 @@ function useHoverCard<T extends HTMLElement>(preview: Preview) {
         aria-hidden={!open}
         className="hover-photo"
         data-open={open || undefined}
+        data-following={following || undefined}
         data-placement={pos.below ? "below" : "above"}
         style={{ width: PHOTO_WIDTH, ...position }}
       >
@@ -187,6 +200,7 @@ function useHoverCard<T extends HTMLElement>(preview: Preview) {
         aria-hidden={!open}
         className="hover-card"
         data-open={open || undefined}
+        data-following={following || undefined}
         data-placement={pos.below ? "below" : "above"}
         style={{
           width: CARD_WIDTH,
@@ -310,11 +324,11 @@ function ResumeChip({ onOpen }: { onOpen: () => void }) {
         }}
       >
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-          <circle cx="8" cy="8" r="8" fill="#81c995" />
+          <circle cx="8" cy="8" r="8" fill="#141414" />
           <path
             d="M4.5 8.2l2.3 2.3 4.7-4.9"
             fill="none"
-            stroke="#0d3b1e"
+            stroke="#ffffff"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -586,11 +600,11 @@ export default function About() {
           <p
             style={{
               fontFamily: "var(--font-body)",
-              fontSize: "0.95rem",
+              fontSize: "0.9rem",
               fontWeight: "400",
-              lineHeight: "1.6",
+              lineHeight: "1.5",
               color: "#2b2b2b",
-              marginTop: "16px",
+              marginTop: "10px",
             }}
             className="about-definition"
           >
