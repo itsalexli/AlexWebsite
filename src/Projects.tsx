@@ -62,8 +62,6 @@ export default function Projects() {
       year: "2025",
       description: "Building CIBC's mobile banking app with 9M+ users",
       image: "/CIBC3.jpg",
-      // Wide 3:2 shot; keep its own shape so the sides aren't cropped
-      aspect: "3 / 2",
       darkCover: true,
       link: "https://apps.apple.com/ca/app/cibc-mobile-banking/id351448953",
     },
@@ -92,16 +90,28 @@ export default function Projects() {
     e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
 
-  // Two staggered columns: even projects on the left, odd on the right.
-  // Cover heights alternate so the columns never line up row by row.
+  // Two columns of different widths that together form a clean rectangle:
+  // left (narrower) holds the even projects with fixed shapes and sets the
+  // height; right (wider) holds the odd ones, which stretch by weight so both
+  // columns end on the same line. Tile heights differ, so rows never line up.
   const columns = [
     projects.filter((_, i) => i % 2 === 0),
     projects.filter((_, i) => i % 2 === 1),
   ];
-  const aspect = (col: number, row: number) =>
-    (row + col) % 2 === 0 ? "16 / 10" : "4 / 3.4";
+  const layout: Record<string, { aspect: string; grow?: number }> = {
+    IBM: { aspect: "16 / 10" },
+    Agely: { aspect: "4 / 3" },
+    Wundr: { aspect: "16 / 10" },
+    Autumn: { aspect: "4 / 3" },
+    // Right column: the aspect is only used on mobile, grow sets the share
+    Colalex: { aspect: "16 / 10", grow: 1.15 },
+    "Vibe Compose": { aspect: "3 / 2", grow: 1 },
+    // Wide 3:2 shot; smallest share so its sides aren't cropped
+    CIBC: { aspect: "3 / 2", grow: 0.85 },
+  };
 
-  const renderCard = (project: Project, col: number, row: number) => {
+  const renderCard = (project: Project) => {
+    const { aspect, grow } = layout[project.title];
     const external = project.link.startsWith("http");
     return (
       <a
@@ -110,16 +120,21 @@ export default function Projects() {
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
         className="work-card"
+        data-stretch={grow ? "" : undefined}
         // Mobile: one column back in the original order
-        style={{ order: projects.indexOf(project) }}
+        style={
+          {
+            order: projects.indexOf(project),
+            "--grow": grow,
+          } as React.CSSProperties
+        }
         onMouseEnter={() => setCursorHover(true)}
         onMouseLeave={() => setCursorHover(false)}
       >
         <div
           className="work-cover"
           style={{
-            aspectRatio:
-              "aspect" in project ? project.aspect : aspect(col, row),
+            aspectRatio: aspect,
             background: "tint" in project ? project.tint : undefined,
           }}
           onMouseEnter={trackCursor}
@@ -177,7 +192,7 @@ export default function Projects() {
     <div className="projects-grid">
       {columns.map((list, col) => (
         <div key={col} className="work-column">
-          {list.map((project, row) => renderCard(project, col, row))}
+          {list.map(renderCard)}
         </div>
       ))}
     </div>
