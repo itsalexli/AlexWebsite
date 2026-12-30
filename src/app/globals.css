@@ -778,9 +778,10 @@ html[data-preview="open"] .site-preview-action {
   pointer-events: none;
   /* brightness then contrast: whites stay ~white, mid-tones and darks
      drop toward black */
-  --veil-filter: grayscale(1) brightness(0.92) contrast(1.4);
-  backdrop-filter: var(--veil-filter);
-  -webkit-backdrop-filter: var(--veil-filter);
+  /* Written out, not via a variable: the production CSS minifier drops
+     backdrop-filter declarations that use var() */
+  -webkit-backdrop-filter: grayscale(1) brightness(0.92) contrast(1.4);
+  backdrop-filter: grayscale(1) brightness(0.92) contrast(1.4);
   background-image: radial-gradient(
     rgba(0, 0, 0, 0.28) 0.9px,
     transparent 1.4px
@@ -804,7 +805,8 @@ html[data-preview="open"] .site-preview-action {
 /* Covers with dark backgrounds: squeeze the contrast toward mid-grey and
    brighten, so their blacks lift to a soft grey instead of staying black */
 .work-veil[data-dark-cover] {
-  --veil-filter: grayscale(1) contrast(0.6) brightness(1.5);
+  -webkit-backdrop-filter: grayscale(1) contrast(0.6) brightness(1.5);
+  backdrop-filter: grayscale(1) contrast(0.6) brightness(1.5);
 }
 
 .work-cover:hover .work-veil,
