@@ -209,7 +209,7 @@ export default function Projects() {
                     left: 0,
                     right: 0,
                     bottom: 0,
-                    boxShadow: "inset 0 0 100px 40px rgba(0, 0, 0, 0.5)",
+                    boxShadow: "inset 0 0 100px 40px rgba(0, 0, 0, 0.2)",
                     pointerEvents: "none",
                     zIndex: 1,
                   }}
@@ -229,7 +229,7 @@ export default function Projects() {
                   style={{
                     fontFamily: "var(--font-body)",
                     fontSize: "1.15rem",
-                    color: "rgba(255, 255, 255, 0.9)",
+                    color: "rgba(20, 20, 20, 0.9)",
                     lineHeight: "1.4",
                     margin: "0 0 6px 0",
                     fontWeight: "500",
@@ -243,7 +243,7 @@ export default function Projects() {
                     fontFamily: "var(--font-body)",
                     fontSize: "0.9rem",
                     fontWeight: "400",
-                    color: "rgba(255, 255, 255, 0.5)",
+                    color: "rgba(20, 20, 20, 0.58)",
                     margin: "0",
                     textAlign: "left",
                   }}

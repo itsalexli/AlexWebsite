@@ -121,7 +121,7 @@ const CustomCursor: React.FC = () => {
           width: `${width}px`,
           height: `${height}px`,
           transform: "translate(-50%, -50%)",
-          backgroundColor: "#ffffff",
+          backgroundColor: "#141414",
           borderRadius: 0,
           display: "flex",
           alignItems: "center",
@@ -130,7 +130,7 @@ const CustomCursor: React.FC = () => {
           whiteSpace: "nowrap",
           fontSize: "12px",
           fontFamily: "var(--font-body)",
-          color: "black",
+          color: "#ffffff",
           fontWeight: "500",
           transition: "width 0.15s ease, height 0.15s ease",
         }}

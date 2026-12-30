@@ -23,7 +23,7 @@
   margin: 48px 0 12px;
   font-size: 1.15rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #141414;
 }
 
 /* Team photos at the bottom: two portrait shots side by side */
@@ -47,7 +47,7 @@
   margin-top: 10px;
   text-align: center;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(20, 20, 20, 0.58);
 }
 
 /* Numbered moderation steps */
@@ -73,9 +73,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(20, 20, 20, 0.2);
   font-size: 0.85rem;
-  color: #ffffff;
+  color: #141414;
 }
 
 @media (max-width: 600px) {

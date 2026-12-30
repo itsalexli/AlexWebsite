@@ -125,10 +125,10 @@ export default function Info() {
                 lineHeight: 1.375,
               }}
             >
-              <span style={{ color: "#e4e4e7", fontSize: "1rem", fontWeight: 600 }}>
+              <span style={{ color: "#1a1a1a", fontSize: "1rem", fontWeight: 600 }}>
                 {exp.company}
               </span>
-              <span style={{ color: "#a1a1aa", fontSize: "0.875rem" }}>
+              <span style={{ color: "#6b6b6b", fontSize: "0.875rem" }}>
                 {exp.role}
               </span>
             </div>

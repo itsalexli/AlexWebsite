@@ -515,20 +515,28 @@ export default function About() {
               fontSize: "4.5rem",
               fontWeight: "500",
               lineHeight: "1.1",
-              color: "#ffffff",
+              color: "#141414",
               letterSpacing: "-0.01em",
             }}
             className="about-name font-title"
           >
             {/* Typed part is visible; the rest is invisible so the layout never jumps */}
             <span className={typing ? "type-caret" : undefined}>
-              {/* Hovering the name glows it and pops out a photo */}
+              {/* Hovering the name and "(noun)" glows them and pops out a photo */}
               <span
                 className="name-hover"
-                data-ready={nameCount >= NAME.length || undefined}
+                data-ready={!typing || undefined}
                 data-cursor-plain
               >
                 {renderName(NAME.slice(0, nameCount))}
+                {nameCount >= NAME.length && (
+                  <>
+                    {" "}
+                    <span className="font-title" style={{ fontWeight: "400" }}>
+                      {NOUN.slice(0, nounCount)}
+                    </span>
+                  </>
+                )}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/alex-pisa.jpg"
@@ -536,14 +544,6 @@ export default function About() {
                   className="name-photo"
                 />
               </span>
-              {nameCount >= NAME.length && (
-                <>
-                  {" "}
-                  <span className="font-title" style={{ fontWeight: "400" }}>
-                    {NOUN.slice(0, nounCount)}
-                  </span>
-                </>
-              )}
             </span>
             <span style={{ visibility: "hidden" }} aria-hidden="true">
               {renderName(NAME.slice(nameCount))}
@@ -556,7 +556,7 @@ export default function About() {
           <p
             style={{
               fontSize: "1.25rem",
-              color: "#9aa0a6",
+              color: "#6b6b6b",
               marginTop: "6px",
             }}
             className="about-pronunciation font-subheading intro-fade"
@@ -586,10 +586,10 @@ export default function About() {
           <p
             style={{
               fontFamily: "var(--font-body)",
-              fontSize: "1.05rem",
+              fontSize: "0.95rem",
               fontWeight: "400",
               lineHeight: "1.6",
-              color: "#e8eaed",
+              color: "#2b2b2b",
               marginTop: "16px",
             }}
             className="about-definition"
